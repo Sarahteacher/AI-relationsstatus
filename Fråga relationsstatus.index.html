@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Relation till AI</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .container { max-width: 600px; margin: 0 auto; text-align: center; }
+        button { margin: 10px; padding: 10px 20px; font-size: 16px; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin: 5px 0; }
+    
+        .reset-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 6px 12px;
+            font-size: 14px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Vilken relation har du till AI idag?</h1>
+        <form id="voteForm">
+            <button type="button" onclick="vote('singel')">Singel</button>
+            <button type="button" onclick="vote('nyforalskad')">Nyförälskad</button>
+            <button type="button" onclick="vote('sarbo')">Särbo</button>
+            <button type="button" onclick="vote('gifta')">Gifta</button>
+            <button type="button" onclick="resetVotes()">Återställ resultat</button>
+        </form>
+        <h2>Resultat:</h2>
+        <ul>
+            <li>Singel: <span id="singel">0</span></li>
+            <li>Nyförälskad: <span id="nyforalskad">0</span></li>
+            <li>Särbo: <span id="sarbo">0</span></li>
+            <li>Gifta: <span id="gifta">0</span></li>
+        </ul>
+    </div>
+    <script>
+        let counters = { singel: 0, nyforalskad: 0, sarbo: 0, gifta: 0 };
+
+        function vote(option) {
+            counters[option]++;
+            document.getElementById(option).innerText = counters[option];
+        }
+
+        function resetVotes() {
+            for (let key in counters) {
+                counters[key] = 0;
+                document.getElementById(key).innerText = counters[key];
+            }
+        }
+    </script>
+</body>
+</html>
